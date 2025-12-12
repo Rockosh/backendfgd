@@ -1,11 +1,10 @@
 import express from "express";
 import cors from "cors";
 
-import productRoutes from "./routes/productRoutes.js";
-import wishlistRoutes from "./routes/wishlistRoutes.js";
-import accountRoutes from "./routes/userRoutes.js";
-
-import emailRoutes from "./routes/emailRoutes.js";
+import userRoutes from "./routes/userRoutes.js"; // <-- важно
+import ratingRoutes from "./routes/ratingRoutes.js";
+import configEmailRoutes from "./routes/configemail.js";
+import requirementsRoutes from "./routes/requirementsRoutes.js";
 
 import { errorHandler } from "./middlewares/errorHandler.js";
 import { logger } from "./middlewares/logger.js";
@@ -16,14 +15,12 @@ app.use(express.json());
 app.use(cors());
 app.use(logger);
 
-// Қосылған роутерлер
-app.use("/api/products", productRoutes);
-app.use("/api/wishlist", wishlistRoutes);
-app.use("/api/account", accountRoutes);
-app.use("/api/email", emailRoutes);
+// Путь к пользователям
+app.use("/api/user", userRoutes); // <-- именно так
+app.use("/api/rating", ratingRoutes);
+app.use("/api/email", configEmailRoutes);
+app.use("/api/requirements", requirementsRoutes);
 
-
-// Қате өңдеу
 app.use(errorHandler);
 
 export default app;

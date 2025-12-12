@@ -4,17 +4,16 @@ import dotenv from "dotenv";
 dotenv.config();
 
 export const sequelize = new Sequelize(
-  process.env.DB_NAME,
-  process.env.DB_USER,
-  process.env.DB_PASSWORD,
+  process.env.DB_NAME || "multi_wishlist_db",
+  process.env.DB_USER || "postgres",
+  process.env.DB_PASSWORD || "060101",
   {
-    host: process.env.DB_HOST,
+    host: process.env.DB_HOST || "127.0.0.1",
     dialect: process.env.DB_DIALECT || "postgres",
     logging: false,
   }
 );
 
-// Функция для тестового подключения
 export const connectDB = async () => {
   try {
     await sequelize.authenticate();

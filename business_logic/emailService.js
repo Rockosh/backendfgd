@@ -1,17 +1,17 @@
+// backend/business_logic/emailService.js
 import nodemailer from "nodemailer";
 
 export const sendEmail = async ({ to, subject, text, html }) => {
   try {
-    // 1. Создаём транспорт
+    // Создаём транспорт (можно настроить под любой SMTP)
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
-        user: process.env.GMAIL_USER,       // твой Gmail
-        pass: process.env.GMAIL_APP_PASS,   // пароль приложения (не обычный пароль!)
+        user: process.env.GMAIL_USER,       // укажи в .env
+        pass: process.env.GMAIL_APP_PASS,   // пароль приложения
       },
     });
 
-    // 2. Определяем письмо
     const mailOptions = {
       from: process.env.GMAIL_USER,
       to,
@@ -20,12 +20,11 @@ export const sendEmail = async ({ to, subject, text, html }) => {
       html,
     };
 
-    // 3. Отправка
     const info = await transporter.sendMail(mailOptions);
-    console.log("Message sent: ", info.messageId);
+    console.log("Email sent:", info.messageId);
     return info;
   } catch (error) {
-    console.error("Error sending email: ", error);
+    console.error("Error sending email:", error);
     throw error;
   }
 };

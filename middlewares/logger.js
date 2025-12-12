@@ -1,4 +1,6 @@
 export const logger = (req, res, next) => {
-    console.log(`${req.method} ${req.url}`);
-    next();
+  const { method, url } = req;
+  const time = new Date().toISOString();
+  console.log(`[${time}] ${method} ${url}`);
+  next();
 };
